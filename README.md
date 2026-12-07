@@ -5,6 +5,8 @@ Program Studi Informatika, Universitas Muhammadiyah Malang
 Aplikasi kamus Bahasa Inggris → Bahasa Indonesia berbasis desktop yang dibuat menggunakan Java Swing. Data kosakata disimpan menggunakan kelas java.util.HashMap dengan 364 kosakata. Proses pencarian menggunakan method get(k) pada HashMap, yang memiliki kompleksitas waktu rata-rata O(1).
 Anggota Kelompok Tugas
 No.	Nama	NIM
+
+
 1	Noval Syawal Riyadi	130
 2	Atha Syahputra Rosidi	140
 

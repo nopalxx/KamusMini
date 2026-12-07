@@ -8,6 +8,7 @@ No.	Nama	NIM
 
 
 1	Noval Syawal Riyadi	130
+
 2	Atha Syahputra Rosidi	140
 
 

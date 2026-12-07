@@ -1,13 +1,11 @@
 # Kamus Mini
 
-**Tugas Kuliah Struktur Data — Implementasi HashMap**  
-Program Studi Informatika, Universitas Muhammadiyah Malang
+Tugas kuliah Struktur Data, implementasi HashMap.
+Informatika, Universitas Muhammadiyah Malang.
 
-Aplikasi kamus **Bahasa Inggris → Bahasa Indonesia** berbasis desktop yang dikembangkan menggunakan Java Swing. Data kosakata disimpan menggunakan struktur data `java.util.HashMap` dengan total **364 kosakata**.
+Kamus Inggris ke Indonesia berbentuk aplikasi desktop, dibuat dengan Java Swing. Kosakata (369 kata) disimpan di `java.util.HashMap`. Pencarian memakai `get(k)`, rata-rata O(1).
 
-Proses pencarian menggunakan method `get(k)` pada HashMap, yang memiliki kompleksitas waktu rata-rata **O(1)**.
-
-## Anggota Kelompok
+## Anggota
 
 | No. | Nama | NIM |
 |---|---|---|
@@ -16,61 +14,60 @@ Proses pencarian menggunakan method `get(k)` pada HashMap, yang memiliki komplek
 
 ## Daftar Isi
 
-1. [Fitur Aplikasi](#fitur-aplikasi)
-2. [Tampilan Aplikasi](#tampilan-aplikasi)
+1. [Fitur](#fitur)
+2. [Tampilan](#tampilan)
 3. [Struktur Project](#struktur-project)
-4. [Peran Tiap Kelas](#peran-tiap-kelas)
-5. [Implementasi HashMap](#implementasi-hashmap)
+4. [Kelas dan Method](#kelas-dan-method)
+5. [HashMap di Kamus Ini](#hashmap-di-kamus-ini)
 6. [Cara Menjalankan](#cara-menjalankan)
 7. [Cara Menambah Kosakata](#cara-menambah-kosakata)
-8. [Teknologi](#teknologi-yang-digunakan)
 
 ---
 
-## Fitur Aplikasi
+## Fitur
 
-| No. | Fitur | Penjelasan |
+| No. | Fitur | Keterangan |
 |---|---|---|
-| 1 | Terjemahan Inggris → Indonesia | Menerjemahkan kata Bahasa Inggris ke Bahasa Indonesia. |
-| 2 | Autocomplete | Menampilkan maksimal 8 saran kata berdasarkan awalan yang diketik pengguna. |
-| 3 | Pencarian | Pencarian dapat dilakukan melalui tombol **Cari Arti** atau tombol Enter. |
-| 4 | Pencarian tanpa membedakan huruf besar dan kecil | Input seperti `Apple`, `APPLE`, dan `apple` diproses sebagai kata yang sama. |
-| 5 | Tombol Bersihkan | Menghapus input dan mengembalikan panel hasil ke tampilan awal. |
-| 6 | Validasi input kosong | Menampilkan peringatan jika pengguna melakukan pencarian tanpa memasukkan kata. |
-| 7 | Penanganan kata tidak ditemukan | Jika `HashMap.get(k)` menghasilkan `null`, aplikasi menampilkan pesan **"Kata tidak ada di kamus"**. |
-| 8 | Penghitung kosakata | Menampilkan jumlah kosakata yang tersedia, yaitu 364 kata. |
+| 1 | Terjemahan Inggris ke Indonesia | Ketik kata Inggris, dapat arti Indonesia. |
+| 2 | Autocomplete | Muncul maksimal 8 saran berdasarkan awalan yang diketik. |
+| 3 | Cari lewat tombol atau Enter | Tombol **Cari Arti** atau tombol Enter sama-sama bisa dipakai. |
+| 4 | Tidak peka huruf besar-kecil | `Apple`, `APPLE`, dan `apple` dianggap sama. |
+| 5 | Tombol Bersihkan | Kosongkan input dan kembalikan panel hasil ke tampilan awal. |
+| 6 | Validasi input kosong | Muncul peringatan kalau kolom masih kosong saat mencari. |
+| 7 | Kata tidak ditemukan | Kalau `get(k)` mengembalikan `null`, muncul pesan "Kata tidak ada di kamus". |
+| 8 | Jumlah kosakata | Jumlah kata di kamus ditampilkan di jendela (369 kata). |
 
 ---
 
-## Tampilan Aplikasi
+## Tampilan
 
-### 1. Tampilan Awal
+### Tampilan awal
 
-Tampilan utama aplikasi ketika pertama kali dibuka. Terdapat judul aplikasi, kolom input kata, tombol pencarian, daftar saran, panel hasil terjemahan, dan jumlah kosakata.
+Judul, kolom input, tombol cari, daftar saran, panel hasil, dan jumlah kosakata.
 
 ![Tampilan Awal](screenshots/Tampilan%20Awal.png)
 
-### 2. Autocomplete
+### Autocomplete
 
-Ketika pengguna mengetik awalan kata, misalnya `ap`, aplikasi menampilkan daftar saran kosakata yang sesuai. Pengguna dapat memilih salah satu saran untuk mengisi kolom input.
+Ketik awalan, misalnya `ap`, lalu daftar saran muncul. Klik salah satu saran untuk mengisi kolom input.
 
 ![Autocomplete](screenshots/AutoComplete.png)
 
-### 3. Hasil Terjemahan Ditemukan
+### Kata ditemukan
 
-Jika kata tersedia di dalam kamus, aplikasi menampilkan kata beserta arti Bahasa Indonesianya. Contohnya, kata `apple` akan menghasilkan terjemahan `apel`.
+Mencari `apple` menghasilkan `apel`.
 
 ![Hasil Ditemukan](screenshots/Ditemukan.png)
 
-### 4. Kata Tidak Ditemukan
+### Kata tidak ditemukan
 
-Jika kata tidak tersedia di dalam kamus, misalnya `xyzabc`, method `get(k)` menghasilkan `null`. Aplikasi kemudian menampilkan dialog peringatan **"Kata tidak ada di kamus"** dan pesan pada panel hasil.
+Mencari `xyzabc` membuat `get(k)` mengembalikan `null`. Aplikasi menampilkan dialog "Kata tidak ada di kamus" dan pesan yang sama di panel hasil.
 
 ![Kata Tidak Ditemukan](<screenshots/Tidak di temukan.png>)
 
-### 5. Input Kosong
+### Input kosong
 
-Jika pengguna menekan tombol **Cari Arti** ketika kolom input masih kosong, aplikasi menampilkan peringatan **"Silakan masukkan kata terlebih dahulu."**
+Tekan **Cari Arti** dengan kolom kosong, maka muncul peringatan "Silakan masukkan kata terlebih dahulu."
 
 ![Input Kosong](<screenshots/Input kosong.png>)
 
@@ -78,103 +75,82 @@ Jika pengguna menekan tombol **Cari Arti** ketika kolom input masih kosong, apli
 
 ## Struktur Project
 
-Berikut adalah struktur folder dan file pada proyek Kamus Mini:
-
 ```text
 KamusMini/
-│
 ├── screenshots/
 │   ├── AutoComplete.png
 │   ├── Ditemukan.png
 │   ├── Input kosong.png
 │   ├── Tampilan Awal.png
 │   └── Tidak di temukan.png
-│
 ├── src/
 │   ├── KamusData.java
 │   ├── KamusFrame.java
 │   └── KamusMini.java
-│
 ├── .gitignore
 └── README.md
 ```
 
-Folder `screenshots/` berisi dokumentasi tampilan dan hasil pengujian aplikasi. Folder `src/` berisi seluruh kode sumber Java.
+`screenshots/` berisi gambar tampilan dan hasil uji. `src/` berisi kode Java.
 
-## Peran Tiap Kelas
+## Kelas dan Method
 
-### 1. KamusMini.java
+**KamusMini.java** adalah entry point. Method `main()` membuka jendela lewat `SwingUtilities.invokeLater()`.
 
-Merupakan titik awal program (*entry point*) yang memiliki method `main()`. Kelas ini menjalankan tampilan aplikasi menggunakan `SwingUtilities.invokeLater()`.
+**KamusFrame.java** mengurus tampilan Swing: kolom input, tombol cari dan bersihkan, daftar saran, panel hasil, dan dialog peringatan.
 
-### 2. KamusFrame.java
-
-Mengatur antarmuka pengguna menggunakan Java Swing, termasuk:
-- Kolom input kata.
-- Tombol pencarian dan tombol bersihkan.
-- Daftar saran kata (*autocomplete*).
-- Panel hasil terjemahan.
-- Dialog peringatan untuk input kosong dan kata yang tidak ditemukan.
-
-### 3. KamusData.java
-
-Mengelola data kosakata menggunakan `HashMap<String, String>`. Kelas ini bertanggung jawab untuk menyimpan kosakata, mencari arti kata, menyediakan saran kata, dan menghitung jumlah kosakata.
-
-### Method Utama pada KamusData
+**KamusData.java** menyimpan kosakata dalam `HashMap<String, String>` dan menyediakan method berikut.
 
 | Method | Fungsi |
 |---|---|
-| `cariArti(String kata)` | Mencari arti kata menggunakan `HashMap.get()`. Mengembalikan `null` jika kata tidak ditemukan. |
-| `getSaran(String awalan)` | Mengambil maksimal 8 kosakata yang diawali teks masukan, kemudian mengurutkannya berdasarkan abjad. |
-| `jumlahKosakata()` | Mengembalikan jumlah kosakata yang tersimpan di dalam kamus. |
+| `cariArti(String kata)` | Mencari arti lewat `HashMap.get()`. Hasilnya `null` kalau kata tidak ada. |
+| `getSaran(String awalan)` | Mengambil maksimal 8 kata yang diawali teks input, diurutkan berdasarkan abjad. |
+| `jumlahKosakata()` | Mengembalikan jumlah kosakata. |
 | `getSemuaData()` | Mengembalikan salinan seluruh data kamus. |
 
 ---
 
-## Implementasi HashMap
+## HashMap di Kamus Ini
 
-Data kamus disimpan dalam bentuk pasangan **kata Bahasa Inggris sebagai key** dan **arti Bahasa Indonesia sebagai value**.
-
-Contoh deklarasi HashMap:
+Key berisi kata Inggris, value berisi arti Indonesia.
 
 ```java
 private final HashMap<String, String> dataKamus = new HashMap<>();
 ```
 
-Proses pencarian dilakukan dengan mengambil value berdasarkan key menggunakan method `get()`:
+Pencarian mengambil value dari key dengan `get()`:
 
 ```java
 String arti = dataKamus.get(kata.trim().toLowerCase());
 
 if (arti == null) {
-    // Kata tidak tersedia di dalam kamus
+    // kata tidak ada di kamus
 }
 ```
 
-Jika kata ditemukan, HashMap mengembalikan arti kata yang sesuai. Sebaliknya, jika kata tidak ditemukan, `HashMap.get()` mengembalikan `null`.
-
-Program kemudian memeriksa kondisi tersebut dan menampilkan peringatan kepada pengguna.
-
-**Catatan:** Pemeriksaan nilai `null` merupakan penanganan kondisi data tidak ditemukan, bukan penggunaan blok `try-catch`.
+Kata yang ada mengembalikan artinya. Kata yang tidak ada mengembalikan `null`, dan program memeriksanya dengan `if`. Kami tidak memakai `try-catch` untuk kasus ini.
 
 ---
 
 ## Cara Menjalankan
 
-### Prasyarat
+Butuh JDK 8 atau lebih baru. Dari folder `KamusMini`:
 
-- JDK 8 atau lebih baru.
-- Visual Studio Code atau IDE Java lainnya (opsional).
-
-### Menjalankan melalui Terminal
-
-Buka terminal pada direktori utama `KamusMini`, kemudian jalankan perintah berikut.
-
-**Windows PowerShell:**
-
-```powershell
-# 1. Kompilasi seluruh file Java
+```bash
 javac -encoding UTF-8 -d out src/*.java
+java -cp out KamusMini
+```
 
-# 2. Jalankan aplikasi
-java -cp out Kamus
+Perintah yang sama jalan di PowerShell, Command Prompt, dan terminal Linux atau macOS. Bisa juga dibuka dan dijalankan lewat IDE Java seperti VS Code atau IntelliJ.
+
+## Cara Menambah Kosakata
+
+1. Buka `src/KamusData.java`.
+2. Tambah satu baris di array `kosakata` dalam method `isiKamus()`, format `{"inggris", "indonesia"},`.
+3. Usahakan urutan abjad, contoh:
+   ```java
+   {"moon", "bulan"},
+   ```
+4. Cek dulu kata belum ada di kamus. Key yang sama menimpa arti sebelumnya.
+5. Naikkan angka jumlah kosakata di README ini (dua tempat).
+6. Kompilasi ulang, lalu cari kata barunya di aplikasi.

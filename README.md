@@ -11,8 +11,8 @@ Proses pencarian menggunakan method `get(k)` pada HashMap, yang memiliki komplek
 
 | No. | Nama | NIM |
 |---|---|---|
-| 1 | Atha Syahputra Rosidi | 140 |
-| 2 | Noval Syawal Riyadi | 130 |
+| 1 | Noval Syawal Riyadi | 130 |
+| 2 | Atha Syahputra Rosidi | 140 |
 
 ## Daftar Isi
 
